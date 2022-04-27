@@ -24,5 +24,5 @@ npm publish
 git checkout master && git rebase release && git push
 
 # Cleanup
-# git branch -D release
+git branch -D release
 ```
