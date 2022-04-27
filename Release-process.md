@@ -1,45 +1,28 @@
-## Developing / Pre-release
+⚠️ Ensure tests are passing: https://github.com/TryGhost/node-sqlite3/actions/workflows/ci.yml?query=branch%3Amaster
 
-Create a milestone for the next release on github. If all anticipated changes are back compatible then a `patch` release is in order. If minor API changes are needed then a `minor` release is in order. And a `major` bump is warranted if major API changes are needed.
+```bash
+# Checkout a temporary release branch
+git checkout -b release
 
-Assign tickets and pull requests you are working to the milestone you created.
+# Bump the version in package.json and create a tag
+yarn version
 
-## Releasing
+# Push the commit and tag to GitHub
+git push --follow-tags
 
-To release a new version:
+# Wait until CI has created the binaries
+# A draft release will have been created: https://github.com/TryGhost/node-sqlite3/releases
+# Edit this release to add the changes and publish
 
-**1)** Ensure tests are passing
+# Check the files you're about to publish to NPM
+npm pack
 
-Before considering a release all the tests need to be passing on appveyor and travis.
+# Publish to NPM
+npm publish
 
-**2)** Bump commit
+# Push the commit to `master`
+git checkout master && git rebase release && git push
 
-Bump the version in `package.json` like https://github.com/mapbox/node-sqlite3/commit/77d51d5785b047ff40f6a8225051488a0d96f7fd
-
-What if you already committed the `package.json` bump and you have no changes to commit but want to publish binaries? In this case you can do:
-
-```sh
-git commit --allow-empty -m "[publish binary]"
+# Cleanup
+# git branch -D release
 ```
-
-**3)** Ensure binaries built
-
-Check the travis and appveyor pages to ensure they are all green as an indication that the `[publish binary]` command worked.
-
-If you need to republish binaries you can do this with the command below, however this should not be a common thing for you to do!
-
-```sh
-git commit --allow-empty -m "[republish binary]"
-```
-
-Note: NEVER republish binaries for an existing released version.
-
-**7)** Officially release
-
-An official release requires:
-
- - Updating the CHANGELOG.md
- - Create and push github tag like `git tag v3.1.1 -m "v3.1.1" && git push --tags`
- - Ensure you have a clean checkout (no extra files in your check that are not known by git). You need to be careful, for instance, to avoid a large accidental file being packaged by npm. You can get a view of what npm will publish by running `make testpack`
- - Fully rebuild and ensure install from binary works: `make clean && npm install --fallback-to-build=false`
- - Then publish the module to npm repositories by running `npm publish`
