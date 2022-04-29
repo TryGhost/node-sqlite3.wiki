@@ -66,20 +66,23 @@ Runs the SQL query with the specified parameters and calls the callback afterwar
 * `param, ...` *(optional)*: When the SQL statement contains placeholders, you can pass them in here. They will be bound to the statement before it is executed. There are three ways of passing bind parameters: directly in the function's arguments, as an array, and as an object for named parameters. This automatically sanitizes inputs RE: [issue #57](https://github.com/mapbox/node-sqlite3/issues/57). 
 
 In case you want to keep the callback as the 3rd parameter, you should set param to "[]" ( Empty Array ) as per [issue #116](https://github.com/mapbox/node-sqlite3/issues/116)
+
 ```javascript
-      // Directly in the function arguments.
-      db.run("UPDATE tbl SET name = ? WHERE id = ?", "bar", 2);
+// Directly in the function arguments.
+db.run("UPDATE tbl SET name = ? WHERE id = ?", "bar", 2);
 
-      // As an array.
-      db.run("UPDATE tbl SET name = ? WHERE id = ?", [ "bar", 2 ]);
+// As an array.
+db.run("UPDATE tbl SET name = ? WHERE id = ?", [ "bar", 2 ]);
 
-      // As an object with named parameters.
-      db.run("UPDATE tbl SET name = $name WHERE id = $id", {
-          $id: 2,
-          $name: "bar"
-      });
+// As an object with named parameters.
+db.run("UPDATE tbl SET name = $name WHERE id = $id", {
+    $id: 2,
+    $name: "bar"
+});
 ```
+
   Named parameters can be prefixed with `:name`, `@name` and `$name`. We recommend using `$name` since JavaScript allows using the dollar sign as a variable name without having to escape it. You can also specify a numeric index after a `?` placeholder. These correspond to the position in the array. Note that placeholder indexes start at 1 in SQLite. `node-sqlite3` maps arrays to start with one so that you don't have to specify an empty value as the first array element (with index 0). You can also use numeric object keys to bind values. Note that in this case, the first index is 1:
+
 ```javascript
       db.run("UPDATE tbl SET name = ?5 WHERE id = ?", {
           1: 2,
