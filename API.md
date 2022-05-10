@@ -1,4 +1,6 @@
-ℹ️ Please use the GitHub table-of-contents to browse the API docs.                                                                                                                                                                                                      
+ℹ️ Please use the GitHub table-of-contents to browse the API docs. 
+
+Install `sqlite3` by following the [Installation instructions](https://github.com/TryGhost/node-sqlite3#installing). The docs below show the public interface of the library.
 
 ## `new sqlite3.Database(filename [, mode] [, callback])`
 
