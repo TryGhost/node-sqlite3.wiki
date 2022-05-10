@@ -57,7 +57,7 @@ Set a configuration option for the database. Valid options are:
   * profile: provide a function callback. Invoked every time an SQL statement executes.
 * busyTimeout: provide an integer as a value. Sets the [busy timeout](https://www.sqlite.org/c3ref/busy_timeout.html).
 
-## Database#run(sql, [param, ...] [, callback])
+## Database#run(sql, [param, ...], [ callback])
 
 Runs the SQL query with the specified parameters and calls the callback afterwards. It does not retrieve any result data. The function returns the Database object for which it was called to allow for function chaining.
 
