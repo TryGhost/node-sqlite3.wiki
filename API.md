@@ -1,4 +1,4 @@
-                                                                                                                                                                         ℹ️ Please use the GitHub table-of-contents to browse the API docs.                                                                                                                                                                                                      
+ℹ️ Please use the GitHub table-of-contents to browse the API docs.                                                                                                                                                                                                      
                                                                   
 # Main
 
