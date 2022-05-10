@@ -144,9 +144,11 @@ Binding parameters with this function completely resets the statement object and
 
 Resets the row cursor of the statement and preserves the parameter bindings. Use this function to re-execute the same query with the same bindings. The function returns the Statement object to allow for function chaining. The callback will be called after the reset is complete. This action will never fail and will always return `null` as the first and only callback parameter.
 
-## finalize([callback])
+## `finalize([callback])`
 
-Finalizes the statement. This is typically optional, but if you experience long delays before the next query is executed, explicitly finalizing your statement might be necessary. This might be the case when you run an exclusive query (see section *Control Flow*). After the statement is finalized, all further function calls on that statement object will throw errors.
+Finalizes the statement.
+
+This is typically optional, but if you experience long delays before the next query is executed, explicitly finalizing your statement might be necessary. This might be the case when you run an exclusive query (see section *Control Flow*). After the statement is finalized, all further function calls on that statement object will throw errors.
 
 ## `run([param, ...] [, callback])`
 
