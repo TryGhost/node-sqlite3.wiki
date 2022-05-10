@@ -4,21 +4,21 @@
 - [**Database**](#database)                                                                                                                                                                                                                                                   
   - [Database#close([callback])](#databaseclosecallback)                                                                                                                                                                                                                      
   - [Database#configure(option, value)](#databaseconfigureoption-value)                                                                                                                                                                                                       
-  - [Database#run(sql, [param, ...], [callback])](#databaserunsql-param--callback)                                                                                                                                                                                            
-  - [Database#get(sql, [param, ...], [callback])](#databasegetsql-param--callback)                                                                                                                                                                                            
-  - [Database#all(sql, [param, ...], [callback])](#databaseallsql-param--callback)                                                                                                                                                                                            
-  - [Database#each(sql, [param, ...], [callback], [complete])](#databaseeachsql-param--callback-complete)                                                                                                                                                                     
+  - [Database#run(sql, [param, ...] [, callback])](#databaserunsql-param--callback)                                                                                                                                                                                            
+  - [Database#get(sql, [param, ...] [, callback])](#databasegetsql-param--callback)                                                                                                                                                                                            
+  - [Database#all(sql, [param, ...] [, callback])](#databaseallsql-param--callback)                                                                                                                                                                                            
+  - [Database#each(sql, [param, ...] [, callback] [, complete])](#databaseeachsql-param--callback-complete)                                                                                                                                                                     
   - [Database#exec(sql, [callback])](#databaseexecsql-callback)                                                                                                                                                                                                               
-  - [Database#prepare(sql, [param, ...], [callback])](#databasepreparesql-param--callback)
-  - [Database#loadExtension(path, [callback])](#databaseloadextensionpath-callback)                                                                                                                              
+  - [Database#prepare(sql, [param, ...] [, callback])](#databasepreparesql-param--callback)
+  - [Database#loadExtension(path [, callback])](#databaseloadextensionpath-callback)                                                                                                                              
 - [**Statement**](#statement)                                                                                                                                                                                                                                                 
-  - [Statement#bind([param, ...], [callback])](#statementbindparam--callback)                                                                                                                                                                                                 
+  - [Statement#bind([param, ...] [, callback])](#statementbindparam--callback)                                                                                                                                                                                                 
   - [Statement#reset([callback])](#statementresetcallback)                                                                                                                                                                                                                    
   - [Statement#finalize([callback])](#statementfinalizecallback)                                                                                                                                                                                                              
-  - [Statement#run([param, ...], [callback])](#statementrunparam--callback)                                                                                                                                                                                                   
-  - [Statement#get([param, ...], [callback])](#statementgetparam--callback)                                                                                                                                                                                                   
-  - [Statement#all([param, ...], [callback])](#statementallparam--callback)                                                                                                                                                                                                   
-  - [Statement#each([param, ...], [callback], [complete])](#statementeachparam--callback-complete)                                                                                                                                                                            
+  - [Statement#run([param, ...] [, callback])](#statementrunparam--callback)                                                                                                                                                                                                   
+  - [Statement#get([param, ...] [, callback])](#statementgetparam--callback)                                                                                                                                                                                                   
+  - [Statement#all([param, ...] [, callback])](#statementallparam--callback)                                                                                                                                                                                                   
+  - [Statement#each([param, ...] [, callback] [, complete])](#statementeachparam--callback-complete)                                                                                                                                                                            
                                                                                                                                                                                                       
                                                                   
 # Main
@@ -57,7 +57,7 @@ Set a configuration option for the database. Valid options are:
   * profile: provide a function callback. Invoked every time an SQL statement executes.
 * busyTimeout: provide an integer as a value. Sets the [busy timeout](https://www.sqlite.org/c3ref/busy_timeout.html).
 
-## Database#run(sql, [param, ...], [callback])
+## Database#run(sql, [param, ...] [, callback])
 
 Runs the SQL query with the specified parameters and calls the callback afterwards. It does not retrieve any result data. The function returns the Database object for which it was called to allow for function chaining.
 
