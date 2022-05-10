@@ -18,7 +18,7 @@ Sets the execution mode to verbose to produce long stack traces. There is no way
 
 # **Database**
 
-## `Database#close([callback])`
+## `close([callback])`
 
 Closes the database. 
 
