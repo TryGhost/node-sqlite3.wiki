@@ -132,6 +132,10 @@ Loads a compiled SQLite extension into the database connection object.
 
 **rank**: A ready-to `make` example from the full-text search docs https://github.com/coolaj86/sqlite3-fts4-rank . See also: http://www.mail-archive.com/sqlite-users@sqlite.org/msg71740.html
 
+## `interrupt()`
+
+Allows the user to interrupt long-running queries. Wrapper around `sqlite3_interrupt` and causes other data-fetching functions to be passed an `err` with code = `sqlite3.INTERRUPT`. The database must be open to use this function.
+
 ***
 
 # **Statement**
