@@ -116,6 +116,10 @@ Prepares the SQL statement and optionally binds the specified parameters and cal
 
 When preparing was successful, the first and only argument to the callback is `null`, otherwise it is the error object. When bind parameters are supplied, they are bound to the prepared statement before calling the callback.
 
+## `map(sql [, callback])`
+
+Shortcut to `Statement#map`.
+
 ## `loadExtension(path [, callback])`
 
 Loads a compiled SQLite extension into the database connection object.
@@ -191,3 +195,7 @@ Like with `Statement#run`, the statement will not be finalized after executing t
 If you know that a query only returns a very limited number of rows, it might be more convenient to use `Statement#all` to retrieve all rows at once.
 
 There is currently no way to abort execution!
+
+## `map(sql [, callback])`
+
+Returns results as an object instead of an array.
