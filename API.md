@@ -2,6 +2,8 @@
 
 Install `sqlite3` by following the [Installation instructions](https://github.com/TryGhost/node-sqlite3#installing). The docs below show the public interface of the library.
 
+Note: excluding a `callback` does not turn the API synchronous.
+
 ## `new sqlite3.Database(filename [, mode] [, callback])`
 
 Returns a new Database object and automatically opens the database. There is no separate method to open the database.
