@@ -1,4 +1,4 @@
-⚠️ Ensure tests are passing: https://github.com/TryGhost/node-sqlite3/actions/workflows/ci.yml?query=branch%3Amaster
+⚠️ Ensure tests are passing: https://github.com/TryGhost/node-sqlite3/actions/workflows/ci.yml?query=branch%3Amain
 
 ```bash
 # Checkout a temporary release branch
@@ -20,8 +20,8 @@ npm pack
 # Publish to NPM
 npm publish
 
-# Push the commit to `master`
-git checkout master && git rebase release && git push
+# Push the commit to `main`
+git checkout main && git rebase release && git push
 
 # Cleanup
 git branch -D release
